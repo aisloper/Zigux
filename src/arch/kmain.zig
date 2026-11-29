@@ -676,6 +676,20 @@ pub fn kmain() noreturn {
         if (!probe.probe or !probe.cap or !probe.size or !probe.bar or !probe.ctrl)
             printk.panic("pci_msix probe failed");
     }
+    if (build_options.virtio_pci_modern_probe) {
+        const probe = kl.virtio_pci_modern.probe();
+        printk.print("ziglinux: virtio-pci-modern: {s} probe={s} cap={s} map={s} common={s} notify={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.cap) "ok" else "failed",
+            if (probe.map) "ok" else "failed",
+            if (probe.common) "ok" else "failed",
+            if (probe.notify) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.cap or !probe.map or !probe.common or !probe.notify)
+            printk.panic("virtio_pci_modern probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{

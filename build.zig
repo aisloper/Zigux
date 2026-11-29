@@ -220,6 +220,11 @@ pub fn build(b: *std.Build) void {
         "pci-msix-probe",
         "Exercise PCI MSI-X capability walk, table size, BAR and control decode",
     ) orelse false;
+    const virtio_pci_modern_probe = b.option(
+        bool,
+        "virtio-pci-modern-probe",
+        "Exercise virtio-pci modern vendor caps, map validation and common config",
+    ) orelse false;
     const rtl8139_probe = b.option(
         bool,
         "rtl8139-probe",
@@ -325,6 +330,7 @@ pub fn build(b: *std.Build) void {
     options.addOption(bool, "vmgenid_probe", vmgenid_probe);
     options.addOption(bool, "ipmi_kcs_probe", ipmi_kcs_probe);
     options.addOption(bool, "pci_msix_probe", pci_msix_probe);
+    options.addOption(bool, "virtio_pci_modern_probe", virtio_pci_modern_probe);
     options.addOption(bool, "rtl8139cp_probe", rtl8139cp_probe);
     options.addOption(bool, "ncq_probe", ncq_probe);
     options.addOption(bool, "drm_probe", drm_probe);
