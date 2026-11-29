@@ -170,6 +170,11 @@ pub fn build(b: *std.Build) void {
         "virtio-input-probe",
         "Exercise virtio-input config, devids, absInfo, event and bitmap",
     ) orelse false;
+    const virtio_pmem_probe = b.option(
+        bool,
+        "virtio-pmem-probe",
+        "Exercise virtio-pmem config, flush request and response ack",
+    ) orelse false;
     const rtl8139_probe = b.option(
         bool,
         "rtl8139-probe",
@@ -265,6 +270,7 @@ pub fn build(b: *std.Build) void {
     options.addOption(bool, "virtio_rng_probe", virtio_rng_probe);
     options.addOption(bool, "virtio_balloon_probe", virtio_balloon_probe);
     options.addOption(bool, "virtio_input_probe", virtio_input_probe);
+    options.addOption(bool, "virtio_pmem_probe", virtio_pmem_probe);
     options.addOption(bool, "rtl8139cp_probe", rtl8139cp_probe);
     options.addOption(bool, "ncq_probe", ncq_probe);
     options.addOption(bool, "drm_probe", drm_probe);

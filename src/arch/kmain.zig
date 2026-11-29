@@ -533,6 +533,20 @@ pub fn kmain() noreturn {
         if (!probe.probe or !probe.feat or !probe.cfg or !probe.evt or !probe.bits)
             printk.panic("virtio-input probe failed");
     }
+    if (build_options.virtio_pmem_probe) {
+        const probe = kl.virtio_pmem.probe();
+        printk.print("ziglinux: virtio-pmem: {s} probe={s} feat={s} cfg={s} req={s} resp={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.feat) "ok" else "failed",
+            if (probe.cfg) "ok" else "failed",
+            if (probe.req) "ok" else "failed",
+            if (probe.resp) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.feat or !probe.cfg or !probe.req or !probe.resp)
+            printk.panic("virtio-pmem probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{
