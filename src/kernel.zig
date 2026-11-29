@@ -2,7 +2,7 @@
 //! Библиотека без libc: подсистемы тестируются host-ом и подключены к UEFI-входу.
 pub const version_major: u32 = 7;
 pub const version_minor: u32 = 3;
-pub const port_version: []const u8 = "0.89.0";
+pub const port_version: []const u8 = "0.90.0";
 
 pub const list = @import("list.zig");
 pub const rbtree = @import("rbtree.zig");
@@ -54,6 +54,7 @@ pub const pci_rom = @import("pci_rom.zig");
 pub const pci_pm = @import("pci_pm.zig");
 pub const ioapic = @import("ioapic.zig");
 pub const pci_msi = @import("pci_msi.zig");
+pub const hpet = @import("hpet.zig");
 pub const ncq = @import("ncq.zig");
 pub const drm = @import("drm.zig");
 pub const igmp = @import("igmp.zig");

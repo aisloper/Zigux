@@ -250,6 +250,11 @@ pub fn build(b: *std.Build) void {
         "pci-msi-probe",
         "Exercise PCI MSI capability, message control and x86 message format",
     ) orelse false;
+    const hpet_probe = b.option(
+        bool,
+        "hpet-probe",
+        "Exercise HPET capability, configuration, timer route and counter delta",
+    ) orelse false;
     const rtl8139_probe = b.option(
         bool,
         "rtl8139-probe",
@@ -361,6 +366,7 @@ pub fn build(b: *std.Build) void {
     options.addOption(bool, "pci_pm_probe", pci_pm_probe);
     options.addOption(bool, "ioapic_probe", ioapic_probe);
     options.addOption(bool, "pci_msi_probe", pci_msi_probe);
+    options.addOption(bool, "hpet_probe", hpet_probe);
     options.addOption(bool, "rtl8139cp_probe", rtl8139cp_probe);
     options.addOption(bool, "ncq_probe", ncq_probe);
     options.addOption(bool, "drm_probe", drm_probe);

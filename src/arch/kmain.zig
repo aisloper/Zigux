@@ -760,6 +760,20 @@ pub fn kmain() noreturn {
         if (!probe.probe or !probe.flags or !probe.addr or !probe.data or !probe.msg)
             printk.panic("pci_msi probe failed");
     }
+    if (build_options.hpet_probe) {
+        const probe = kl.hpet.probe();
+        printk.print("ziglinux: hpet: {s} probe={s} id={s} cfg={s} timer={s} counter={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.id) "ok" else "failed",
+            if (probe.cfg) "ok" else "failed",
+            if (probe.timer) "ok" else "failed",
+            if (probe.counter) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.id or !probe.cfg or !probe.timer or !probe.counter)
+            printk.panic("hpet probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{
