@@ -579,6 +579,21 @@ pub fn kmain() noreturn {
             !probe.heartbeat or !probe.reload)
             printk.panic("i6300esb probe failed");
     }
+    if (build_options.virtio_snd_probe) {
+        const probe = kl.virtio_snd.probe();
+        printk.print("ziglinux: virtio-snd: {s} probe={s} feat={s} vq={s} cfg={s} ctl={s} info={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.feat) "ok" else "failed",
+            if (probe.vq) "ok" else "failed",
+            if (probe.cfg) "ok" else "failed",
+            if (probe.ctl) "ok" else "failed",
+            if (probe.info) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.feat or !probe.vq or !probe.cfg or !probe.ctl or !probe.info)
+            printk.panic("virtio-snd probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{

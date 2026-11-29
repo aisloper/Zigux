@@ -185,6 +185,11 @@ pub fn build(b: *std.Build) void {
         "i6300esb-probe",
         "Exercise i6300ESB PCI config, lock, unlock and reload registers",
     ) orelse false;
+    const virtio_snd_probe = b.option(
+        bool,
+        "virtio-snd-probe",
+        "Exercise virtio-sound config, PCM_INFO control query and response",
+    ) orelse false;
     const rtl8139_probe = b.option(
         bool,
         "rtl8139-probe",
@@ -283,6 +288,7 @@ pub fn build(b: *std.Build) void {
     options.addOption(bool, "virtio_pmem_probe", virtio_pmem_probe);
     options.addOption(bool, "virtio_rtc_probe", virtio_rtc_probe);
     options.addOption(bool, "i6300esb_probe", i6300esb_probe);
+    options.addOption(bool, "virtio_snd_probe", virtio_snd_probe);
     options.addOption(bool, "rtl8139cp_probe", rtl8139cp_probe);
     options.addOption(bool, "ncq_probe", ncq_probe);
     options.addOption(bool, "drm_probe", drm_probe);
