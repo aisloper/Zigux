@@ -48,6 +48,7 @@ comptime {
     _ = @import("fw_cfg.zig");
     _ = @import("cmos_rtc.zig");
     _ = @import("vmgenid.zig");
+    _ = @import("ipmi_kcs.zig");
     _ = @import("ncq.zig");
     _ = @import("drm.zig");
     _ = @import("igmp.zig");
