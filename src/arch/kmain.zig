@@ -594,6 +594,20 @@ pub fn kmain() noreturn {
         if (!probe.probe or !probe.feat or !probe.vq or !probe.cfg or !probe.ctl or !probe.info)
             printk.panic("virtio-snd probe failed");
     }
+    if (build_options.pvpanic_probe) {
+        const probe = kl.pvpanic.probe();
+        printk.print("ziglinux: pvpanic: {s} probe={s} id={s} cap={s} events={s} send={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.id) "ok" else "failed",
+            if (probe.cap) "ok" else "failed",
+            if (probe.events) "ok" else "failed",
+            if (probe.send) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.id or !probe.cap or !probe.events or !probe.send)
+            printk.panic("pvpanic probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{

@@ -190,6 +190,11 @@ pub fn build(b: *std.Build) void {
         "virtio-snd-probe",
         "Exercise virtio-sound config, PCM_INFO control query and response",
     ) orelse false;
+    const pvpanic_probe = b.option(
+        bool,
+        "pvpanic-probe",
+        "Exercise pvpanic PCI ID, capability, events and send decision",
+    ) orelse false;
     const rtl8139_probe = b.option(
         bool,
         "rtl8139-probe",
@@ -289,6 +294,7 @@ pub fn build(b: *std.Build) void {
     options.addOption(bool, "virtio_rtc_probe", virtio_rtc_probe);
     options.addOption(bool, "i6300esb_probe", i6300esb_probe);
     options.addOption(bool, "virtio_snd_probe", virtio_snd_probe);
+    options.addOption(bool, "pvpanic_probe", pvpanic_probe);
     options.addOption(bool, "rtl8139cp_probe", rtl8139cp_probe);
     options.addOption(bool, "ncq_probe", ncq_probe);
     options.addOption(bool, "drm_probe", drm_probe);
