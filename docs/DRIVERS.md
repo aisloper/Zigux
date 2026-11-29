@@ -509,6 +509,7 @@ framebuffer) и `serial.puts()`. `printk` по-прежнему пишет то�
 63. Срез 0.80.0: `src/cmos_rtc.zig` переносит mc146818rtc / CMOS RTC: регистры 0..13, биты UIP/DM_BINARY/24H/VRT, BCD-преобразование и нормализацию времени. Boot-проба `-Dcmos-rtc-probe=true` печатает `ziglinux: cmos-rtc: ok probe=ok bcd=ok bits=ok time=ok errno=0`. Матрица 0.80.0: загрузка 9/9 и пробы 416/416 (339/339 host-тестов).
 64. Срез 0.81.0: `src/vmgenid.zig` переносит vmgenid: канонический GUID, ADDR low/high и notify только при изменении ID. Boot-проба `-Dvmgenid-probe=true` печатает `ziglinux: vmgenid: ok probe=ok guid=ok addr=ok notify=ok errno=0`. Матрица 0.81.0: загрузка 9/9 и пробы 424/424 (344/344 host-тестов).
 65. Срез 0.82.0: `src/ipmi_kcs.zig` переносит IPMI KCS (PCI class 0c0701): control codes, status bits и переход IDLE -> WRITE -> READ -> IDLE. Boot-проба `-Dipmi-kcs-probe=true` печатает `ziglinux: ipmi-kcs: ok probe=ok class=ok status=ok cmd=ok state=ok errno=0`. Матрица 0.82.0: загрузка 9/9 и пробы 432/432 (349/349 host-тестов).
+66. Срез 0.83.0: `src/pci_msix.zig` переносит PCI MSI-X: обход capability list, размер таблицы, BIR/offset, decode mask/enable и vector control. Boot-проба `-Dpci-msix-probe=true` печатает `ziglinux: pci-msix: ok probe=ok cap=ok size=ok bar=ok ctrl=ok errno=0`. Матрица 0.83.0: загрузка 9/9 и пробы 440/440 (354/354 host-тестов).
 
 ## Что осталось подключить
 

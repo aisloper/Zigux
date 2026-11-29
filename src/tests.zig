@@ -49,6 +49,7 @@ comptime {
     _ = @import("cmos_rtc.zig");
     _ = @import("vmgenid.zig");
     _ = @import("ipmi_kcs.zig");
+    _ = @import("pci_msix.zig");
     _ = @import("ncq.zig");
     _ = @import("drm.zig");
     _ = @import("igmp.zig");

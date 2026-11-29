@@ -662,6 +662,20 @@ pub fn kmain() noreturn {
         if (!probe.probe or !probe.class or !probe.status_bits or !probe.cmd or !probe.state)
             printk.panic("ipmi_kcs probe failed");
     }
+    if (build_options.pci_msix_probe) {
+        const probe = kl.pci_msix.probe();
+        printk.print("ziglinux: pci-msix: {s} probe={s} cap={s} size={s} bar={s} ctrl={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.cap) "ok" else "failed",
+            if (probe.size) "ok" else "failed",
+            if (probe.bar) "ok" else "failed",
+            if (probe.ctrl) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.cap or !probe.size or !probe.bar or !probe.ctrl)
+            printk.panic("pci_msix probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{
