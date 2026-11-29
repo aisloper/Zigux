@@ -245,6 +245,11 @@ pub fn build(b: *std.Build) void {
         "ioapic-probe",
         "Exercise IO-APIC ID/version registers and 64-bit route entries",
     ) orelse false;
+    const pci_msi_probe = b.option(
+        bool,
+        "pci-msi-probe",
+        "Exercise PCI MSI capability, message control and x86 message format",
+    ) orelse false;
     const rtl8139_probe = b.option(
         bool,
         "rtl8139-probe",
@@ -355,6 +360,7 @@ pub fn build(b: *std.Build) void {
     options.addOption(bool, "pci_rom_probe", pci_rom_probe);
     options.addOption(bool, "pci_pm_probe", pci_pm_probe);
     options.addOption(bool, "ioapic_probe", ioapic_probe);
+    options.addOption(bool, "pci_msi_probe", pci_msi_probe);
     options.addOption(bool, "rtl8139cp_probe", rtl8139cp_probe);
     options.addOption(bool, "ncq_probe", ncq_probe);
     options.addOption(bool, "drm_probe", drm_probe);

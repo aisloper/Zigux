@@ -55,6 +55,7 @@ comptime {
     _ = @import("pci_rom.zig");
     _ = @import("pci_pm.zig");
     _ = @import("ioapic.zig");
+    _ = @import("pci_msi.zig");
     _ = @import("ncq.zig");
     _ = @import("drm.zig");
     _ = @import("igmp.zig");
