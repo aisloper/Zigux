@@ -665,6 +665,7 @@ COW-фолтов родитель печатает `P`, ребёнок — `C`. 
     матрица 0.72.0 — загрузка 9/9 и пробы 352/352 (299/299 host-тестов).
 64. **Этап 63 (готово):** virtio-input. `src/virtio_input.zig` переносит device ID 18, config select header, devids/absInfo, 8-байтовый event/status и EVENT bitmap. Boot-проба `-Dvirtio-input-probe=true` печатает `ziglinux: virtio-input: ok probe=ok feat=ok cfg=ok evt=ok bits=ok errno=0`; матрица 0.73.0 — загрузка 9/9 и пробы 360/360 (304/304 host-тестов).
 65. **Этап 64 (готово):** virtio-pmem. `src/virtio_pmem.zig` переносит device ID 27, feature bit SHMEM_REGION, config start/size, flush request/response и ack. Boot-проба `-Dvirtio-pmem-probe=true` печатает `ziglinux: virtio-pmem: ok probe=ok feat=ok cfg=ok req=ok resp=ok errno=0`; матрица 0.74.0 — загрузка 9/9 и пробы 368/368 (309/309 host-тестов).
+66. **Этап 65 (готово):** virtio-rtc. `src/virtio_rtc.zig` переносит device ID 17, feature bit ALARM, virtqueues requestq/alarmq, control-запросы CFG/CLOCK_CAP и READ с разбором ответов. Boot-проба `-Dvirtio-rtc-probe=true` печатает `ziglinux: virtio-rtc: ok probe=ok feat=ok vq=ok cfg=ok cap=ok read=ok errno=0`; матрица 0.75.0 — загрузка 9/9 и пробы 376/376 (314/314 host-тестов).
 66. **Сеть:** netdev/FIB, virtio-net и Intel PRO/1000 (e1000), Reno, CUBIC,
     window scale, SACK, RTO, ICMPv6 echo, базовый NDP, MLD/RA, IGMPv3, TCPv6,
     дефрагментация IPv4/IPv6, AF_UNIX, netlink, promiscuous/multicast,

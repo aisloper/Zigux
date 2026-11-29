@@ -501,6 +501,7 @@ framebuffer) и `serial.puts()`. `printk` по-прежнему пишет то�
 56. Срез 0.73.0: `src/virtio_input.zig` переносит virtio-input (device ID 18): config select header, devids/absInfo, 8-байтовый event/status и EVENT bitmap. Boot-проба `-Dvirtio-input-probe=true` печатает `ziglinux: virtio-input: ok probe=ok feat=ok cfg=ok evt=ok bits=ok errno=0`. Матрица 0.73.0: загрузка 9/9 и пробы 360/360 (304/304 host-тестов).
 
 57. Срез 0.74.0: `src/virtio_pmem.zig` переносит virtio-pmem (device ID 27): feature bit SHMEM_REGION, config start/size, flush request/response и ack. Boot-проба `-Dvirtio-pmem-probe=true` печатает `ziglinux: virtio-pmem: ok probe=ok feat=ok cfg=ok req=ok resp=ok errno=0`. Матрица 0.74.0: загрузка 9/9 и пробы 368/368 (309/309 host-тестов).
+58. Срез 0.75.0: `src/virtio_rtc.zig` переносит virtio-rtc (device ID 17): feature bit ALARM, virtqueues requestq/alarmq, control-запросы CFG/CLOCK_CAP и READ с разбором ответов. Boot-проба `-Dvirtio-rtc-probe=true` печатает `ziglinux: virtio-rtc: ok probe=ok feat=ok vq=ok cfg=ok cap=ok read=ok errno=0`. Матрица 0.75.0: загрузка 9/9 и пробы 376/376 (314/314 host-тестов).
 
 ## Что осталось подключить
 

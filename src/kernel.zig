@@ -2,7 +2,7 @@
 //! Библиотека без libc: подсистемы тестируются host-ом и подключены к UEFI-входу.
 pub const version_major: u32 = 7;
 pub const version_minor: u32 = 3;
-pub const port_version: []const u8 = "0.74.0";
+pub const port_version: []const u8 = "0.75.0";
 
 pub const list = @import("list.zig");
 pub const rbtree = @import("rbtree.zig");
@@ -39,6 +39,7 @@ pub const virtio_rng = @import("virtio_rng.zig");
 pub const virtio_balloon = @import("virtio_balloon.zig");
 pub const virtio_input = @import("virtio_input.zig");
 pub const virtio_pmem = @import("virtio_pmem.zig");
+pub const virtio_rtc = @import("virtio_rtc.zig");
 pub const ncq = @import("ncq.zig");
 pub const drm = @import("drm.zig");
 pub const igmp = @import("igmp.zig");

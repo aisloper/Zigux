@@ -41,6 +41,7 @@ comptime {
     _ = @import("virtio_balloon.zig");
     _ = @import("virtio_input.zig");
     _ = @import("virtio_pmem.zig");
+    _ = @import("virtio_rtc.zig");
     _ = @import("ncq.zig");
     _ = @import("drm.zig");
     _ = @import("igmp.zig");
