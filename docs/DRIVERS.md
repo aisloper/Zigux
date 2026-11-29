@@ -505,6 +505,7 @@ framebuffer) и `serial.puts()`. `printk` по-прежнему пишет то�
 59. Срез 0.76.0: `src/i6300esb.zig` переносит i6300ESB watchdog (PCI 8086:25ab): config/lock регистры, unlock 0x80/0x86, кодирование heartbeat и reload register. Boot-проба `-Di6300esb-probe=true` печатает `ziglinux: i6300esb: ok probe=ok bar=ok cfg=ok lock=ok unlock=ok heartbeat=ok reload=ok errno=0`. Матрица 0.76.0: загрузка 9/9 и пробы 384/384 (319/319 host-тестов).
 60. Срез 0.77.0: `src/virtio_snd.zig` переносит virtio-sound (device ID 25): feature bit CTLS, virtqueues control/event/tx/rx, config jacks/streams/chmaps/controls и control-запрос PCM_INFO с разбором ответа. Boot-проба `-Dvirtio-snd-probe=true` печатает `ziglinux: virtio-snd: ok probe=ok feat=ok vq=ok cfg=ok ctl=ok info=ok errno=0`. Матрица 0.77.0: загрузка 9/9 и пробы 392/392 (324/324 host-тестов).
 61. Срез 0.78.0: `src/pvpanic.zig` переносит pvpanic-pci (PCI 1b36:0011): capability register, events mask и решение об отправке PANICKED/CRASH_LOADED/SHUTDOWN. Boot-проба `-Dpvpanic-probe=true` печатает `ziglinux: pvpanic: ok probe=ok id=ok cap=ok events=ok send=ok errno=0`. Матрица 0.78.0: загрузка 9/9 и пробы 400/400 (329/329 host-тестов).
+62. Срез 0.79.0: `src/fw_cfg.zig` переносит QEMU fw_cfg: selector keys, big-endian file directory, сигнатуру "QEMU", revision ID и разбор entry. Boot-проба `-Dfw-cfg-probe=true` печатает `ziglinux: fwcfg: ok probe=ok sig=ok id=ok dir=ok file=ok errno=0`. Матрица 0.79.0: загрузка 9/9 и пробы 408/408 (334/334 host-тестов).
 
 ## Что осталось подключить
 

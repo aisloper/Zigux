@@ -45,6 +45,7 @@ comptime {
     _ = @import("i6300esb.zig");
     _ = @import("virtio_snd.zig");
     _ = @import("pvpanic.zig");
+    _ = @import("fw_cfg.zig");
     _ = @import("ncq.zig");
     _ = @import("drm.zig");
     _ = @import("igmp.zig");

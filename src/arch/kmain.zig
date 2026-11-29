@@ -608,6 +608,20 @@ pub fn kmain() noreturn {
         if (!probe.probe or !probe.id or !probe.cap or !probe.events or !probe.send)
             printk.panic("pvpanic probe failed");
     }
+    if (build_options.fw_cfg_probe) {
+        const probe = kl.fw_cfg.probe();
+        printk.print("ziglinux: fwcfg: {s} probe={s} sig={s} id={s} dir={s} file={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.sig) "ok" else "failed",
+            if (probe.id) "ok" else "failed",
+            if (probe.dir) "ok" else "failed",
+            if (probe.file) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.sig or !probe.id or !probe.dir or !probe.file)
+            printk.panic("fw_cfg probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{
