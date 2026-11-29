@@ -690,6 +690,20 @@ pub fn kmain() noreturn {
         if (!probe.probe or !probe.cap or !probe.map or !probe.common or !probe.notify)
             printk.panic("virtio_pci_modern probe failed");
     }
+    if (build_options.ipmi_bt_probe) {
+        const probe = kl.ipmi_bt.probe();
+        printk.print("ziglinux: ipmi-bt: {s} probe={s} class={s} status={s} seq={s} state={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.class) "ok" else "failed",
+            if (probe.status_bits) "ok" else "failed",
+            if (probe.seq) "ok" else "failed",
+            if (probe.state) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.class or !probe.status_bits or !probe.seq or !probe.state)
+            printk.panic("ipmi_bt probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{
