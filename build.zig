@@ -235,6 +235,11 @@ pub fn build(b: *std.Build) void {
         "pci-rom-probe",
         "Exercise PCI ROM BAR, header, data structure and image walk",
     ) orelse false;
+    const pci_pm_probe = b.option(
+        bool,
+        "pci-pm-probe",
+        "Exercise PCI PM capability, PMC, power state and PME decode",
+    ) orelse false;
     const rtl8139_probe = b.option(
         bool,
         "rtl8139-probe",
@@ -343,6 +348,7 @@ pub fn build(b: *std.Build) void {
     options.addOption(bool, "virtio_pci_modern_probe", virtio_pci_modern_probe);
     options.addOption(bool, "ipmi_bt_probe", ipmi_bt_probe);
     options.addOption(bool, "pci_rom_probe", pci_rom_probe);
+    options.addOption(bool, "pci_pm_probe", pci_pm_probe);
     options.addOption(bool, "rtl8139cp_probe", rtl8139cp_probe);
     options.addOption(bool, "ncq_probe", ncq_probe);
     options.addOption(bool, "drm_probe", drm_probe);
