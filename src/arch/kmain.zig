@@ -774,6 +774,20 @@ pub fn kmain() noreturn {
         if (!probe.probe or !probe.id or !probe.cfg or !probe.timer or !probe.counter)
             printk.panic("hpet probe failed");
     }
+    if (build_options.virtio_console_probe) {
+        const probe = kl.virtio_console.probe();
+        printk.print("ziglinux: virtio-console: {s} probe={s} feat={s} cfg={s} ctl={s} port={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.feat) "ok" else "failed",
+            if (probe.cfg) "ok" else "failed",
+            if (probe.ctl) "ok" else "failed",
+            if (probe.port) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.feat or !probe.cfg or !probe.ctl or !probe.port)
+            printk.panic("virtio_console probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{

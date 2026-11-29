@@ -517,6 +517,7 @@ framebuffer) и `serial.puts()`. `printk` по-прежнему пишет то�
 71. Срез 0.88.0: `src/ioapic.zig` переносит IO-APIC: регистры ID/version и 64-bit route entry (vector, delivery, polarity, trigger, mask, destination). Boot-проба `-Dioapic-probe=true` печатает `ziglinux: ioapic: ok probe=ok id=ok version=ok route=ok mask=ok errno=0`. Матрица 0.88.0: загрузка 9/9 и пробы 480/480 (379/379 host-тестов).
 72. Срез 0.89.0: `src/pci_msi.zig` переносит PCI MSI: capability 0x05, message control (qmask/qsize/64bit/maskbit) и формат сообщения x86 (адрес 0xFEE00000 + destination, data vector/delivery/polarity/trigger). Boot-проба `-Dpci-msi-probe=true` печатает `ziglinux: pci-msi: ok probe=ok flags=ok addr=ok data=ok msg=ok errno=0`. Матрица 0.89.0: загрузка 9/9 и пробы 488/488 (384/384 host-тестов).
 73. Срез 0.90.0: `src/hpet.zig` переносит HPET: ID/period, general config, timer config/compare/route и 32-bit wrapping delta счётчика. Boot-проба `-Dhpet-probe=true` печатает `ziglinux: hpet: ok probe=ok id=ok cfg=ok timer=ok counter=ok errno=0`. Матрица 0.90.0: загрузка 9/9 и пробы 496/496 (389/389 host-тестов).
+74. Срез 0.91.0: `src/virtio_console.zig` переносит virtio-console: feature bits, config (cols/rows/max_nr_ports/emerg_wr), control-сообщения и жизненный цикл порта. Boot-проба `-Dvirtio-console-probe=true` печатает `ziglinux: virtio-console: ok probe=ok feat=ok cfg=ok ctl=ok port=ok errno=0`. Матрица 0.91.0: загрузка 9/9 и пробы 504/504 (394/394 host-тестов).
 
 ## Что осталось подключить
 

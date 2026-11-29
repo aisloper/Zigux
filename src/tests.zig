@@ -57,6 +57,7 @@ comptime {
     _ = @import("ioapic.zig");
     _ = @import("pci_msi.zig");
     _ = @import("hpet.zig");
+    _ = @import("virtio_console.zig");
     _ = @import("ncq.zig");
     _ = @import("drm.zig");
     _ = @import("igmp.zig");

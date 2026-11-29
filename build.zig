@@ -255,6 +255,11 @@ pub fn build(b: *std.Build) void {
         "hpet-probe",
         "Exercise HPET capability, configuration, timer route and counter delta",
     ) orelse false;
+    const virtio_console_probe = b.option(
+        bool,
+        "virtio-console-probe",
+        "Exercise virtio-console features, config, control messages and ports",
+    ) orelse false;
     const rtl8139_probe = b.option(
         bool,
         "rtl8139-probe",
@@ -367,6 +372,7 @@ pub fn build(b: *std.Build) void {
     options.addOption(bool, "ioapic_probe", ioapic_probe);
     options.addOption(bool, "pci_msi_probe", pci_msi_probe);
     options.addOption(bool, "hpet_probe", hpet_probe);
+    options.addOption(bool, "virtio_console_probe", virtio_console_probe);
     options.addOption(bool, "rtl8139cp_probe", rtl8139cp_probe);
     options.addOption(bool, "ncq_probe", ncq_probe);
     options.addOption(bool, "drm_probe", drm_probe);
