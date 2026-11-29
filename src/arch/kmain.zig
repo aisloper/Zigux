@@ -622,6 +622,19 @@ pub fn kmain() noreturn {
         if (!probe.probe or !probe.sig or !probe.id or !probe.dir or !probe.file)
             printk.panic("fw_cfg probe failed");
     }
+    if (build_options.cmos_rtc_probe) {
+        const probe = kl.cmos_rtc.probe();
+        printk.print("ziglinux: cmos-rtc: {s} probe={s} bcd={s} bits={s} time={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.bcd) "ok" else "failed",
+            if (probe.bits) "ok" else "failed",
+            if (probe.time) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.bcd or !probe.bits or !probe.time)
+            printk.panic("cmos_rtc probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{

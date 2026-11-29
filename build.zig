@@ -200,6 +200,11 @@ pub fn build(b: *std.Build) void {
         "fw-cfg-probe",
         "Exercise QEMU fw_cfg signature, ID, directory and file entry",
     ) orelse false;
+    const cmos_rtc_probe = b.option(
+        bool,
+        "cmos-rtc-probe",
+        "Exercise CMOS RTC status bits, BCD conversion and time decode",
+    ) orelse false;
     const rtl8139_probe = b.option(
         bool,
         "rtl8139-probe",
@@ -301,6 +306,7 @@ pub fn build(b: *std.Build) void {
     options.addOption(bool, "virtio_snd_probe", virtio_snd_probe);
     options.addOption(bool, "pvpanic_probe", pvpanic_probe);
     options.addOption(bool, "fw_cfg_probe", fw_cfg_probe);
+    options.addOption(bool, "cmos_rtc_probe", cmos_rtc_probe);
     options.addOption(bool, "rtl8139cp_probe", rtl8139cp_probe);
     options.addOption(bool, "ncq_probe", ncq_probe);
     options.addOption(bool, "drm_probe", drm_probe);

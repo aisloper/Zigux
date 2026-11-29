@@ -2,7 +2,7 @@
 //! Библиотека без libc: подсистемы тестируются host-ом и подключены к UEFI-входу.
 pub const version_major: u32 = 7;
 pub const version_minor: u32 = 3;
-pub const port_version: []const u8 = "0.79.0";
+pub const port_version: []const u8 = "0.80.0";
 
 pub const list = @import("list.zig");
 pub const rbtree = @import("rbtree.zig");
@@ -44,6 +44,7 @@ pub const i6300esb = @import("i6300esb.zig");
 pub const virtio_snd = @import("virtio_snd.zig");
 pub const pvpanic = @import("pvpanic.zig");
 pub const fw_cfg = @import("fw_cfg.zig");
+pub const cmos_rtc = @import("cmos_rtc.zig");
 pub const ncq = @import("ncq.zig");
 pub const drm = @import("drm.zig");
 pub const igmp = @import("igmp.zig");
