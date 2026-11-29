@@ -180,6 +180,11 @@ pub fn build(b: *std.Build) void {
         "virtio-rtc-probe",
         "Exercise virtio-rtc virtqueues, CFG/CLOCK_CAP and READ protocol",
     ) orelse false;
+    const i6300esb_probe = b.option(
+        bool,
+        "i6300esb-probe",
+        "Exercise i6300ESB PCI config, lock, unlock and reload registers",
+    ) orelse false;
     const rtl8139_probe = b.option(
         bool,
         "rtl8139-probe",
@@ -277,6 +282,7 @@ pub fn build(b: *std.Build) void {
     options.addOption(bool, "virtio_input_probe", virtio_input_probe);
     options.addOption(bool, "virtio_pmem_probe", virtio_pmem_probe);
     options.addOption(bool, "virtio_rtc_probe", virtio_rtc_probe);
+    options.addOption(bool, "i6300esb_probe", i6300esb_probe);
     options.addOption(bool, "rtl8139cp_probe", rtl8139cp_probe);
     options.addOption(bool, "ncq_probe", ncq_probe);
     options.addOption(bool, "drm_probe", drm_probe);

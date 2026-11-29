@@ -42,6 +42,7 @@ comptime {
     _ = @import("virtio_input.zig");
     _ = @import("virtio_pmem.zig");
     _ = @import("virtio_rtc.zig");
+    _ = @import("i6300esb.zig");
     _ = @import("ncq.zig");
     _ = @import("drm.zig");
     _ = @import("igmp.zig");

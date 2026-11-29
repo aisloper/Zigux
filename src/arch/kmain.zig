@@ -562,6 +562,23 @@ pub fn kmain() noreturn {
         if (!probe.probe or !probe.feat or !probe.vq or !probe.cfg or !probe.cap or !probe.read)
             printk.panic("virtio-rtc probe failed");
     }
+    if (build_options.i6300esb_probe) {
+        const probe = kl.i6300esb.probe();
+        printk.print("ziglinux: i6300esb: {s} probe={s} bar={s} cfg={s} lock={s} unlock={s} heartbeat={s} reload={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.bar) "ok" else "failed",
+            if (probe.cfg) "ok" else "failed",
+            if (probe.lock) "ok" else "failed",
+            if (probe.unlock) "ok" else "failed",
+            if (probe.heartbeat) "ok" else "failed",
+            if (probe.reload) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.bar or !probe.cfg or !probe.lock or !probe.unlock or
+            !probe.heartbeat or !probe.reload)
+            printk.panic("i6300esb probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{
