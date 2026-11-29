@@ -512,6 +512,7 @@ framebuffer) и `serial.puts()`. `printk` по-прежнему пишет то�
 66. Срез 0.83.0: `src/pci_msix.zig` переносит PCI MSI-X: обход capability list, размер таблицы, BIR/offset, decode mask/enable и vector control. Boot-проба `-Dpci-msix-probe=true` печатает `ziglinux: pci-msix: ok probe=ok cap=ok size=ok bar=ok ctrl=ok errno=0`. Матрица 0.83.0: загрузка 9/9 и пробы 440/440 (354/354 host-тестов).
 67. Срез 0.84.0: `src/virtio_pci_modern.zig` переносит virtio-pci modern: vendor capability, проверки BAR/length/align, common config и notify multiplier. Boot-проба `-Dvirtio-pci-modern-probe=true` печатает `ziglinux: virtio-pci-modern: ok probe=ok cap=ok map=ok common=ok notify=ok errno=0`. Матрица 0.84.0: загрузка 9/9 и пробы 448/448 (359/359 host-тестов).
 68. Срез 0.85.0: `src/ipmi_bt.zig` переносит IPMI BT (PCI class 0c0702): status bits, sequence number и state machine IDLE -> START -> WRITE -> READ_WAIT -> READ_BYTES -> IDLE. Boot-проба `-Dipmi-bt-probe=true` печатает `ziglinux: ipmi-bt: ok probe=ok class=ok status=ok seq=ok state=ok errno=0`. Матрица 0.85.0: загрузка 9/9 и пробы 456/456 (364/364 host-тестов).
+69. Срез 0.86.0: `src/pci_rom.zig` переносит PCI ROM: ROM BAR enable/disable, заголовок 0xAA55, data structure "PCIR", размер образа и обход образов. Boot-проба `-Dpci-rom-probe=true` печатает `ziglinux: pci-rom: ok probe=ok bar=ok header=ok dir=ok size=ok errno=0`. Матрица 0.86.0: загрузка 9/9 и пробы 464/464 (369/369 host-тестов).
 
 ## Что осталось подключить
 

@@ -52,6 +52,7 @@ comptime {
     _ = @import("pci_msix.zig");
     _ = @import("virtio_pci_modern.zig");
     _ = @import("ipmi_bt.zig");
+    _ = @import("pci_rom.zig");
     _ = @import("ncq.zig");
     _ = @import("drm.zig");
     _ = @import("igmp.zig");

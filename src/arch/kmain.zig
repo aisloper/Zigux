@@ -704,6 +704,20 @@ pub fn kmain() noreturn {
         if (!probe.probe or !probe.class or !probe.status_bits or !probe.seq or !probe.state)
             printk.panic("ipmi_bt probe failed");
     }
+    if (build_options.pci_rom_probe) {
+        const probe = kl.pci_rom.probe();
+        printk.print("ziglinux: pci-rom: {s} probe={s} bar={s} header={s} dir={s} size={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.bar) "ok" else "failed",
+            if (probe.header) "ok" else "failed",
+            if (probe.dir) "ok" else "failed",
+            if (probe.size) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.bar or !probe.header or !probe.dir or !probe.size)
+            printk.panic("pci_rom probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{
