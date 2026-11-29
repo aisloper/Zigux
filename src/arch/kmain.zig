@@ -732,6 +732,20 @@ pub fn kmain() noreturn {
         if (!probe.probe or !probe.cap or !probe.pmc or !probe.ctl or !probe.pme)
             printk.panic("pci_pm probe failed");
     }
+    if (build_options.ioapic_probe) {
+        const probe = kl.ioapic.probe();
+        printk.print("ziglinux: ioapic: {s} probe={s} id={s} version={s} route={s} mask={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.id) "ok" else "failed",
+            if (probe.version) "ok" else "failed",
+            if (probe.route) "ok" else "failed",
+            if (probe.mask) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.id or !probe.version or !probe.route or !probe.mask)
+            printk.panic("ioapic probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{

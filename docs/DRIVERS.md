@@ -514,6 +514,7 @@ framebuffer) и `serial.puts()`. `printk` по-прежнему пишет то�
 68. Срез 0.85.0: `src/ipmi_bt.zig` переносит IPMI BT (PCI class 0c0702): status bits, sequence number и state machine IDLE -> START -> WRITE -> READ_WAIT -> READ_BYTES -> IDLE. Boot-проба `-Dipmi-bt-probe=true` печатает `ziglinux: ipmi-bt: ok probe=ok class=ok status=ok seq=ok state=ok errno=0`. Матрица 0.85.0: загрузка 9/9 и пробы 456/456 (364/364 host-тестов).
 69. Срез 0.86.0: `src/pci_rom.zig` переносит PCI ROM: ROM BAR enable/disable, заголовок 0xAA55, data structure "PCIR", размер образа и обход образов. Boot-проба `-Dpci-rom-probe=true` печатает `ziglinux: pci-rom: ok probe=ok bar=ok header=ok dir=ok size=ok errno=0`. Матрица 0.86.0: загрузка 9/9 и пробы 464/464 (369/369 host-тестов).
 70. Срез 0.87.0: `src/pci_pm.zig` переносит PCI Power Management: capability ID 0x01, PMC version/D1/D2/PME, control state и PME enable/status. Boot-проба `-Dpci-pm-probe=true` печатает `ziglinux: pci-pm: ok probe=ok cap=ok pmc=ok ctl=ok pme=ok errno=0`. Матрица 0.87.0: загрузка 9/9 и пробы 472/472 (374/374 host-тестов).
+71. Срез 0.88.0: `src/ioapic.zig` переносит IO-APIC: регистры ID/version и 64-bit route entry (vector, delivery, polarity, trigger, mask, destination). Boot-проба `-Dioapic-probe=true` печатает `ziglinux: ioapic: ok probe=ok id=ok version=ok route=ok mask=ok errno=0`. Матрица 0.88.0: загрузка 9/9 и пробы 480/480 (379/379 host-тестов).
 
 ## Что осталось подключить
 
