@@ -205,6 +205,11 @@ pub fn build(b: *std.Build) void {
         "cmos-rtc-probe",
         "Exercise CMOS RTC status bits, BCD conversion and time decode",
     ) orelse false;
+    const vmgenid_probe = b.option(
+        bool,
+        "vmgenid-probe",
+        "Exercise vmgenid GUID, ADDR combine and notify-on-change",
+    ) orelse false;
     const rtl8139_probe = b.option(
         bool,
         "rtl8139-probe",
@@ -307,6 +312,7 @@ pub fn build(b: *std.Build) void {
     options.addOption(bool, "pvpanic_probe", pvpanic_probe);
     options.addOption(bool, "fw_cfg_probe", fw_cfg_probe);
     options.addOption(bool, "cmos_rtc_probe", cmos_rtc_probe);
+    options.addOption(bool, "vmgenid_probe", vmgenid_probe);
     options.addOption(bool, "rtl8139cp_probe", rtl8139cp_probe);
     options.addOption(bool, "ncq_probe", ncq_probe);
     options.addOption(bool, "drm_probe", drm_probe);

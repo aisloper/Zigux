@@ -635,6 +635,19 @@ pub fn kmain() noreturn {
         if (!probe.probe or !probe.bcd or !probe.bits or !probe.time)
             printk.panic("cmos_rtc probe failed");
     }
+    if (build_options.vmgenid_probe) {
+        const probe = kl.vmgenid.probe();
+        printk.print("ziglinux: vmgenid: {s} probe={s} guid={s} addr={s} notify={s} errno={d}\n", .{
+            probe.status,
+            if (probe.probe) "ok" else "failed",
+            if (probe.guid) "ok" else "failed",
+            if (probe.addr) "ok" else "failed",
+            if (probe.notify) "ok" else "failed",
+            probe.errno,
+        });
+        if (!probe.probe or !probe.guid or !probe.addr or !probe.notify)
+            printk.panic("vmgenid probe failed");
+    }
     if (build_options.e100_probe) {
         const probe = kl.e100.probe();
         printk.print("ziglinux: e100: {s} probe={s} mac={s} cu={s} ru={s} irq={s} eeprom={s} errno={d}\n", .{

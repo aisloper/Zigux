@@ -507,6 +507,7 @@ framebuffer) и `serial.puts()`. `printk` по-прежнему пишет то�
 61. Срез 0.78.0: `src/pvpanic.zig` переносит pvpanic-pci (PCI 1b36:0011): capability register, events mask и решение об отправке PANICKED/CRASH_LOADED/SHUTDOWN. Boot-проба `-Dpvpanic-probe=true` печатает `ziglinux: pvpanic: ok probe=ok id=ok cap=ok events=ok send=ok errno=0`. Матрица 0.78.0: загрузка 9/9 и пробы 400/400 (329/329 host-тестов).
 62. Срез 0.79.0: `src/fw_cfg.zig` переносит QEMU fw_cfg: selector keys, big-endian file directory, сигнатуру "QEMU", revision ID и разбор entry. Boot-проба `-Dfw-cfg-probe=true` печатает `ziglinux: fwcfg: ok probe=ok sig=ok id=ok dir=ok file=ok errno=0`. Матрица 0.79.0: загрузка 9/9 и пробы 408/408 (334/334 host-тестов).
 63. Срез 0.80.0: `src/cmos_rtc.zig` переносит mc146818rtc / CMOS RTC: регистры 0..13, биты UIP/DM_BINARY/24H/VRT, BCD-преобразование и нормализацию времени. Boot-проба `-Dcmos-rtc-probe=true` печатает `ziglinux: cmos-rtc: ok probe=ok bcd=ok bits=ok time=ok errno=0`. Матрица 0.80.0: загрузка 9/9 и пробы 416/416 (339/339 host-тестов).
+64. Срез 0.81.0: `src/vmgenid.zig` переносит vmgenid: канонический GUID, ADDR low/high и notify только при изменении ID. Boot-проба `-Dvmgenid-probe=true` печатает `ziglinux: vmgenid: ok probe=ok guid=ok addr=ok notify=ok errno=0`. Матрица 0.81.0: загрузка 9/9 и пробы 424/424 (344/344 host-тестов).
 
 ## Что осталось подключить
 
